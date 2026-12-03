@@ -1,11 +1,8 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 
 namespace SportHub.Repository.Model;
 
-/// <summary>
-/// 配置
-/// </summary>
 public partial class Config
 {
     public long Id { get; set; }

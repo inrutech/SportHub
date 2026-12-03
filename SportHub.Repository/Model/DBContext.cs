@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 
@@ -12,6 +12,8 @@ public partial class DBContext : DbContext
     }
 
     public virtual DbSet<Admin> Admin { get; set; }
+
+    public virtual DbSet<Client> Client { get; set; }
 
     public virtual DbSet<Config> Config { get; set; }
 
@@ -29,8 +31,6 @@ public partial class DBContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.HasPostgresEnum("LeagueCodeEnum", new[] { "LEAGUE", "CUP", "SUPER", "INTERNATIONAL", "UNKNOWN" });
-
         modelBuilder.Entity<Admin>(entity =>
         {
             entity.HasKey(e => e.Id).HasName("Admin_pkey");
@@ -51,11 +51,29 @@ public partial class DBContext : DbContext
                 .HasComment("密码");
         });
 
+        modelBuilder.Entity<Client>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("Client_pkey");
+
+            entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.Cpu)
+                .HasPrecision(19, 4)
+                .HasComment("cpu");
+            entity.Property(e => e.CurrentTaskId).HasComment("当前任务编号");
+            entity.Property(e => e.HostName)
+                .HasMaxLength(256)
+                .HasComment("机器名");
+            entity.Property(e => e.Memory)
+                .HasPrecision(19, 4)
+                .HasComment("内存");
+            entity.Property(e => e.Version)
+                .HasMaxLength(256)
+                .HasComment("版本号");
+        });
+
         modelBuilder.Entity<Config>(entity =>
         {
             entity.HasKey(e => e.Id).HasName("Config_pkey");
-
-            entity.ToTable(tb => tb.HasComment("配置"));
 
             entity.HasIndex(e => e.ConfigCode, "idx_config_code");
 
@@ -155,6 +173,9 @@ public partial class DBContext : DbContext
             entity.HasKey(e => e.Id).HasName("Task_pkey");
 
             entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.ClientId).HasComment("客户端编号");
+            entity.Property(e => e.OrderId).HasComment("订单编号");
+            entity.Property(e => e.OrderLegIdList).HasComment("订单腿编号");
             entity.Property(e => e.Ratio)
                 .HasPrecision(19, 4)
                 .HasComment("倍数,,如果方向则选择负数");

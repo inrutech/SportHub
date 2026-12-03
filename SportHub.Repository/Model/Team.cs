@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 
 namespace SportHub.Repository.Model;
@@ -6,12 +6,6 @@ namespace SportHub.Repository.Model;
 public partial class Team
 {
     public long Id { get; set; }
-
-    public long Flag { get; set; }
-
-    public long CreatedTime { get; set; }
-
-    public long UpdatedTime { get; set; }
 
     /// <summary>
     /// 联盟编号
@@ -25,4 +19,10 @@ public partial class Team
     public string? NameZhTw { get; set; }
 
     public string? SourceArrayJson { get; set; }
+
+    public long Flag { get; set; }
+
+    public long CreatedTime { get; set; }
+
+    public long UpdatedTime { get; set; }
 }

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 
 namespace SportHub.Repository.Model;
@@ -8,6 +8,11 @@ public partial class OrderLeg
     public long Id { get; set; }
 
     public long? OrderId { get; set; }
+
+    /// <summary>
+    /// 源编号
+    /// </summary>
+    public long? SourceNo { get; set; }
 
     /// <summary>
     /// 串关中的第几场比赛序号
@@ -28,6 +33,16 @@ public partial class OrderLeg
     /// 客队团队编号
     /// </summary>
     public long? AwayTeamId { get; set; }
+
+    /// <summary>
+    /// 比赛编号
+    /// </summary>
+    public long? MatchId { get; set; }
+
+    /// <summary>
+    /// 比赛开始时间
+    /// </summary>
+    public long? MatchTime { get; set; }
 
     /// <summary>
     /// 比赛阶段（FULL_TIME:全场, HALF_TIME:上半场）
@@ -64,29 +79,14 @@ public partial class OrderLeg
     /// </summary>
     public long? LegSettleCode { get; set; }
 
+    /// <summary>
+    /// 描述
+    /// </summary>
+    public string? Describe { get; set; }
+
     public long Flag { get; set; }
 
     public long CreatedTime { get; set; }
 
     public long UpdatedTime { get; set; }
-
-    /// <summary>
-    /// 源编号
-    /// </summary>
-    public long? SourceNo { get; set; }
-
-    /// <summary>
-    /// 比赛编号
-    /// </summary>
-    public long? MatchId { get; set; }
-
-    /// <summary>
-    /// 比赛开始时间
-    /// </summary>
-    public long? MatchTime { get; set; }
-
-    /// <summary>
-    /// 描述
-    /// </summary>
-    public string? Describe { get; set; }
 }
