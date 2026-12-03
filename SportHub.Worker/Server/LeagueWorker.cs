@@ -3,9 +3,10 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
 using Task = System.Threading.Tasks.Task;
+
 using Zero.Core.Extensions;
 
-namespace SportHub.Worker
+namespace SportHub.Worker.Server
 {
     public class LeagueWorker(ILogger<LeagueWorker> logger, IServiceProvider services) : BaseWorker(logger, services, TimeSpan.FromSeconds(1))
     {

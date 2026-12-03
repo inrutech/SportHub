@@ -23,7 +23,6 @@ public static class Startup
 
         builder.Services.AddZeroNetCoreAssembly();
         builder.Services.AddAssembly("SportHub.Domain");
-        builder.Services.AddAssembly("SportHub.Service");
 
         builder.Services.AddHostedService<InitWorker>();
 
