@@ -26,9 +26,8 @@ public class Startup
 {
     private static readonly Dictionary<string, string> ApiArray = new()
     {
-        ["remote"] = "远程 API",
         ["admin"] = "后台 API",
-        ["client"] = "终端 API",
+        ["cloud"] = "云端 API",
         ["other"] = "其他 API",
     };
 

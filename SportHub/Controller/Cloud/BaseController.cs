@@ -2,14 +2,14 @@ using System;
 
 using Microsoft.AspNetCore.Mvc;
 
-namespace SportHub.Controller.Client;
+namespace SportHub.Controller.Cloud;
 
 /// <summary>
 /// 蜜蜂应用基础控制器
 /// </summary>
 [ApiController]
-[Route("api/client/[controller]")]
-[ApiExplorerSettings(GroupName = "client")]
+[Route("api/cloud/[controller]")]
+[ApiExplorerSettings(GroupName = "cloud")]
 public class BaseController
 {
 

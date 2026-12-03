@@ -18,4 +18,6 @@ public class ClientContext
     public IBrowser? EdgeBrowser { get; set; }
 
     public long? CurrentTaskId { get; set; }
+
+    public bool IsConnected { get; set; }
 }

@@ -1,4 +1,5 @@
-using SportHub.Domain.Other.Request;
+
+using SportHub.Domain.Cloud.Request.Client;
 
 using Zero.Core.Extensions;
 using Zero.Core.Result;

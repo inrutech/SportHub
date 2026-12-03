@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace SportHub.Domain.Other.Request;
+namespace SportHub.Domain.Cloud.Request.Client;
 
 public class PingRequest
 {
@@ -9,10 +9,10 @@ public class PingRequest
     /// </summary>
     [Required]
     public long? ClientId { get; set; }
-     
+
     [Required]
     public string? HostName { get; set; }
-    
+
     /// <summary>
     /// 页面数
     /// </summary>
@@ -36,5 +36,5 @@ public class PingRequest
     /// </summary>
     [Required]
     public Version? Version { get; set; }
-    
+
 }

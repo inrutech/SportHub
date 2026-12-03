@@ -1,4 +1,4 @@
-using Microsoft.Extensions.DependencyInjection;
+﻿using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 
@@ -8,6 +8,7 @@ using SportHub.Repository.Model;
 using Zero.Core.Extensions;
 using Zero.Core.Inject;
 using SportHub.Domain.Context;
+using SportHub.Domain.Client.Cloud;
 
 namespace SportHub.Worker;
 
@@ -35,11 +36,13 @@ public class BaseWorker(ILogger<BaseWorker> logger, IServiceProvider services, T
 
     protected WebCache WebCache => _services.GetService<WebCache>()!;
 
-    protected IHttpClientFactory HttpClientFactory => _services.GetService<IHttpClientFactory>()!;
+    protected IHttpClientFactory HttpClientFactory => _services.GetRequiredService<IHttpClientFactory>();
 
-    protected DBContext DB => _scope?.ServiceProvider.GetService<DBContext>()!;
+    protected DBContext DB => _scope?.ServiceProvider.GetRequiredService<DBContext>()!;
 
-    protected ClientContext ClientContext => _services.GetService<ClientContext>()!;
+    protected ClientContext ClientContext => _services.GetRequiredService<ClientContext>();
+
+    protected CloudClient CloudClient => _services.GetRequiredService<CloudClient>();
 
     /// <summary>
     /// 任务入口    

@@ -2,7 +2,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
 using SportHub.Core.Helper;
-using SportHub.Domain.Other.Request;
+using SportHub.Domain.Cloud.Request.Client;
 
 using System;
 using System.Collections.Generic;
@@ -60,15 +60,15 @@ namespace SportHub.Worker.Client
                 HostName = Dns.GetHostName(),
                 CurrentTaskId = ClientContext.CurrentTaskId
             };
-            var r = await RemoteClient.NodePingAsync(request);
+            var r = await CloudClient.PingAsync(request);
             if (r.OccurError)
             {
-                NodeContext.IsConnected = false;
+                ClientContext.IsConnected = false;
                 _logger.LogCustom($"连接失败.", LogPath);
             }
             else
             {
-                NodeContext.IsConnected = true;
+                ClientContext.IsConnected = true;
             }
         }
     }
