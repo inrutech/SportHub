@@ -45,6 +45,8 @@ public partial class BaseService(IServiceProvider provider)
 
     public AdminService AdminService => _provider.GetRequiredService<AdminService>();
 
+    public ClientService ClientService => _provider.GetRequiredService<ClientService>();
+
     public LeagueService LeagueService => _provider.GetRequiredService<LeagueService>();
 
     public TeamService TeamService => _provider.GetRequiredService<TeamService>();
