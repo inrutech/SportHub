@@ -6,7 +6,7 @@ using Task = System.Threading.Tasks.Task;
 
 using Zero.Core.Extensions;
 
-namespace SportHub.Worker.Server
+namespace SportHub.Worker.Cloud
 {
     public class LeagueWorker(ILogger<LeagueWorker> logger, IServiceProvider services) : BaseWorker(logger, services, TimeSpan.FromSeconds(1))
     {

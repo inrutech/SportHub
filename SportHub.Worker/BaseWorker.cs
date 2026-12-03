@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 
@@ -7,6 +7,7 @@ using SportHub.Repository.Model;
 
 using Zero.Core.Extensions;
 using Zero.Core.Inject;
+using SportHub.Domain.Context;
 
 namespace SportHub.Worker;
 
@@ -38,6 +39,7 @@ public class BaseWorker(ILogger<BaseWorker> logger, IServiceProvider services, T
 
     protected DBContext DB => _scope?.ServiceProvider.GetService<DBContext>()!;
 
+    protected ClientContext ClientContext => _services.GetService<ClientContext>()!;
 
     /// <summary>
     /// 任务入口    

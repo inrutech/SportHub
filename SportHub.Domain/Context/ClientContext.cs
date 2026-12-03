@@ -1,14 +1,21 @@
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Playwright;
+
 using System.Collections.Generic;
 
-using Microsoft.Playwright;
+using Zero.Core.Attribute;
 
 namespace SportHub.Domain.Context;
 
+[Inject(OptionsLifetime = ServiceLifetime.Singleton)]
 public class ClientContext
 {
-    public static IPlaywright? Playwright { get; set; }
+    public long ClientId { get; set; }
 
-    public static IBrowser? EdgeBrowser { get; set; }
 
-    public static Dictionary<long, object> TaskContextArray { get; set; } = [];
+    public IPlaywright? Playwright { get; set; }
+
+    public IBrowser? EdgeBrowser { get; set; }
+
+    public long? CurrentTaskId { get; set; }
 }

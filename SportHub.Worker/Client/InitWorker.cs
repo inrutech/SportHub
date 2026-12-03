@@ -3,10 +3,13 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Microsoft.Playwright;
 
-using Task = System.Threading.Tasks.Task;
+using SportHub.Core;
 using SportHub.Domain.Context;
 
 using Zero.Core.Extensions;
+using Zero.Core.Util;
+
+using Task = System.Threading.Tasks.Task;
 
 namespace SportHub.Worker.Client
 {
@@ -46,15 +49,38 @@ namespace SportHub.Worker.Client
 
         private async Task<bool> HandleAsync(CancellationToken stoppingToken)
         {
+            if(ClientContext.ClientId == 0)
+            {
+                await InitClientIdAsync(stoppingToken);
+            }
+
             if (ClientContext.Playwright == null)
             {
-                await InitPlaywrightAsync();
+                await InitPlaywrightAsync(stoppingToken);
                 _logger.LogCustom($"Playwright初始化完成.", LogPath);
             }
             return true;
         }
 
-        private async Task InitPlaywrightAsync()
+        private async Task InitClientIdAsync(CancellationToken stoppingToken)
+        {
+            if (File.Exists(Params.TempPath))
+            {
+                var text = await File.ReadAllTextAsync(Params.TempPath, stoppingToken);
+                var clientId = CryptoHelper.AES_Decrypt(text, Params.AES_KEY);
+                ClientContext.ClientId = clientId.ToInt64(0);
+                _logger.LogCustom($"读取编号:{clientId}.", LogPath);
+            }
+            else
+            {
+                ClientContext.ClientId = Snowflake.NewID();
+                var text = CryptoHelper.AES_Encrypt(ClientContext.ClientId.ToString(), Params.AES_KEY);
+                await File.WriteAllTextAsync(Params.TempPath, text, stoppingToken);
+                _logger.LogCustom($"保存编号:{ClientContext.ClientId}.", LogPath);
+            }
+        }
+
+        private async Task InitPlaywrightAsync(CancellationToken stoppingToken)
         {
             ClientContext.Playwright = await Playwright.CreateAsync();
 

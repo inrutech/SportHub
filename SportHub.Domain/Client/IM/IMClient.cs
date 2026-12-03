@@ -18,17 +18,17 @@ public partial class IMClient(IServiceProvider service)
     /// <summary>
     /// 日志·数
     /// </summary>
-    public string _logPath = $"Client/{nameof(IMClient)}";
+    private string _logPath = $"Client/{nameof(IMClient)}";
 
     /// <summary>
     /// 日志事件
     /// </summary>
-    public ILogger<IMClient>? _logger => service.GetService<ILogger<IMClient>>();
+    protected ILogger<IMClient>? Logger => service.GetService<ILogger<IMClient>>();
 
     /// <summary>
     /// HTTP 客户端数˹设置
     /// </summary>
-    public IHttpClientFactory? _httpClientFactory => service.GetService<IHttpClientFactory>();
+    protected IHttpClientFactory? HttpClientFactory => service.GetService<IHttpClientFactory>();
 
     public string AppId { get; private set; } = string.Empty;
     public string AppKey { get; private set; } = string.Empty;
@@ -78,7 +78,7 @@ public partial class IMClient(IServiceProvider service)
     protected virtual async Task<SysResult<T>> ResultAsync<T>(HttpResponseMessage message) where T : class
     {
         string r = await message.Content.ReadAsStringAsync();
-        _logger?.LogCustom($"result:{r}", _logPath);
+        Logger?.LogCustom($"result:{r}", _logPath);
         if (message.StatusCode != HttpStatusCode.OK)
         {
             return new SysResult<T>
@@ -109,12 +109,12 @@ public partial class IMClient(IServiceProvider service)
 
             HttpClient client = CreateHttpClient();
             HttpResponseMessage result = await client.GetAsync(url);
-            _logger?.LogCustom($"url:{url}", _logPath);
+            Logger?.LogCustom($"url:{url}", _logPath);
             return await ResultAsync<T>(result);
         }
         catch (Exception ex)
         {
-            _logger?.LogFail(ex);
+            Logger?.LogFail(ex);
             return ErrorResult<T>();
         }
     }
@@ -141,12 +141,12 @@ public partial class IMClient(IServiceProvider service)
 
             var content = new StringContent(payload?.ToJson() ?? string.Empty, Encoding.UTF8, "application/json");
             HttpResponseMessage result = await client.PostAsync(url, content);
-            _logger?.LogCustom($"url:{url}\r\ncontent:{payload.ToJson()}", _logPath);
+            Logger?.LogCustom($"url:{url}\r\ncontent:{payload.ToJson()}", _logPath);
             return await ResultAsync<T>(result);
         }
         catch (Exception ex)
         {
-            _logger?.LogFail(ex);
+            Logger?.LogFail(ex);
             return ErrorResult<T>();
         }
     }

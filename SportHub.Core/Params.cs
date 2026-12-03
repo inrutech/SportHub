@@ -1,4 +1,4 @@
-﻿namespace SportHub.Core;
+namespace SportHub.Core;
 
 public class Params
 {
@@ -16,4 +16,19 @@ public class Params
     /// AES私钥
     /// </summary>
     public const string AES_KEY = "4C4AA10AD9512C277DC77C902C17C8BA";
+
+    /// <summary>
+    /// 缓存地址
+    /// </summary>
+    public static string TempPath = AppDomain.CurrentDomain.BaseDirectory + "temp";
+
+    /// <summary>
+    /// Cookie地址
+    /// </summary>
+    public static string CookiesPath = AppDomain.CurrentDomain.BaseDirectory + "cookies";
+
+    /// <summary>
+    /// 存储地址
+    /// </summary>
+    public static string StoragePath = AppDomain.CurrentDomain.BaseDirectory + "storage";
 }
