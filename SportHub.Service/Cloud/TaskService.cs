@@ -23,6 +23,7 @@ public class TaskService(IServiceProvider provider) : BaseService(provider)
             return Result(r, ErrorCode.SYS_RESOURCE_NOT_FOUND);
         }
         var order = await DB.Order.FindAsync(task.OrderId);
+        var platform = await DB.Platform.FindAsync(task.PlatformId);
         var legList = await DB.OrderLeg.AsNoTracking().Where(x => task.OrderLegIdList.Contains(x.Id)).ToListAsync();
         var leagueIdList = legList.Select(x => x.LeagueId).Distinct().ToList();
         var teamIdList = legList.SelectMany(x => new long?[] { x.HomeTeamId, x.AwayTeamId }).Distinct().ToList();
@@ -34,6 +35,7 @@ public class TaskService(IServiceProvider provider) : BaseService(provider)
         r = new GetResponse
         {
             TaskInfo = TaskService.RenderTaskInfo(task),
+            PlatformInfo = PlatformService.RenderPlatformInfo(platform),
             OrderInfo = OrderService.RenderOrderInfo(order),
             OrderLegList = legList.Where(l => task.OrderLegIdList.Contains(l.Id)).Select(OrderLegService.RenderOrderLegInfo).ToList(),
             LeagueList = leagueList.Select(LeagueService.RenderLeagueInfo).ToList(),

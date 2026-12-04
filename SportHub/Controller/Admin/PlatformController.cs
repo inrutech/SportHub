@@ -19,4 +19,11 @@ public class PlatformController(PlatformService service) : BaseController
     {
         return service.PageAsync(request);
     }
+
+    [AdminValid]
+    [HttpPost("Set")]
+    public Task<SysResult<bool>> SetAsync(SetRequest request)
+    {
+        return service.SetAsync(request);
+    }
 }

@@ -12,4 +12,5 @@ public class GetResponse
     public List<LeagueInfo?> LeagueList { get; set; }
     public List<TeamInfo?> TeamList { get; set; }
     public List<MatchInfo?> MatchList { get; set; }
+    public PlatformInfo? PlatformInfo { get; set; }
 }
