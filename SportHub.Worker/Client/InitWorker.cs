@@ -6,6 +6,8 @@ using Microsoft.Playwright;
 using SportHub.Core;
 using SportHub.Domain.Context;
 
+using System.Diagnostics;
+
 using Zero.Core.Extensions;
 using Zero.Core.Util;
 
@@ -49,7 +51,11 @@ namespace SportHub.Worker.Client
 
         private async Task<bool> HandleAsync(CancellationToken stoppingToken)
         {
-            if(ClientContext.ClientId == 0)
+            if (ClientContext.Counter == null)
+            {
+                ClientContext.Counter = new PerformanceCounter("Processor", "% Processor Time", "_Total") { MachineName = "." };
+            }
+            if (ClientContext.ClientId == 0)
             {
                 await InitClientIdAsync(stoppingToken);
             }

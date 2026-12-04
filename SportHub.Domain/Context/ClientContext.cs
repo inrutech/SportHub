@@ -3,8 +3,6 @@ using Microsoft.Playwright;
 
 using SportHub.Domain.Model;
 
-using System.Collections.Generic;
-
 using Zero.Core.Attribute;
 
 namespace SportHub.Domain.Context;
@@ -14,6 +12,7 @@ public class ClientContext
 {
     public long ClientId { get; set; }
 
+    public PerformanceCounter Counter { get; set; }
 
     public IPlaywright? Playwright { get; set; }
 

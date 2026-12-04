@@ -3,7 +3,6 @@ using Microsoft.Extensions.Logging;
 using SportHub.Core.Helper;
 using SportHub.Domain.Cloud.Request.Client;
 
-using System.Diagnostics;
 using System.Net;
 using System.Reflection;
 
@@ -37,9 +36,8 @@ namespace SportHub.Worker.Client
             {
                 return;
             }
-            var counter = new PerformanceCounter("Processor", "% Processor Time", "_Total") { MachineName = "." };
             //var payeeIdList = NodeContext.PayeeContextArray.Values.Where(x => x.LoginCode == LoginCode.SUCCESS).Select(x => x.PayeeId).ToList();
-            var cpu = counter.NextValue();
+            var cpu = ClientContext.Counter.NextValue();
             var cpuUsed = Math.Round(cpu, 2);
             var memoryInfo = MemoryHelper.GetMemoryInfo();
             var memoryUsed = Math.Round(memoryInfo.used * 100M / memoryInfo.total, 2);
