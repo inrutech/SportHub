@@ -33,7 +33,7 @@ public partial class TeamInfo
     /// <summary>
     /// 数据源映射
     /// </summary>
-    public Dictionary<long, string>? SourceArray { get; set; }
+    public Dictionary<long, string>? PlatformArray { get; set; }
 
     /// <summary>
     /// 创建时间

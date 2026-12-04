@@ -11,7 +11,7 @@ public class SetRequest
     public List<long>? OrderLegIdList { get; set; }
 
     [Required]
-    public SourceCode? TargetSourceCode { get; set; }
+    public long? PlatformId { get; set; }
 
     [Required]
     public decimal? Ratio { get; set; }

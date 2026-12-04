@@ -32,7 +32,7 @@ namespace SportHub.Service.Common
                 NameEn = info.NameEn,
                 NameZhCn = info.NameZhCn,
                 NameZhTw = info.NameZhTw,
-                SourceArray = info.SourceArray,
+                PlatformArray = info.PlatformArray,
                 CreatedTime = info.CreatedTime,
                 UpdatedTime = info.UpdatedTime,
                 Disabled = (info.Flag & (long)CommonCode.Disabled) > 0,

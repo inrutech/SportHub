@@ -1,4 +1,4 @@
-public enum SourceCode
+public enum PlatformCode
 {
     None = 0,
 

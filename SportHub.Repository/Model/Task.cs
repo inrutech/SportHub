@@ -23,11 +23,6 @@ public partial class Task
     public List<long>? OrderLegIdList { get; set; }
 
     /// <summary>
-    /// 目标平台
-    /// </summary>
-    public long? TargetSourceCode { get; set; }
-
-    /// <summary>
     /// 倍数,,如果方向则选择负数
     /// </summary>
     public decimal? Ratio { get; set; }
@@ -41,4 +36,9 @@ public partial class Task
     public long CreatedTime { get; set; }
 
     public long UpdatedTime { get; set; }
+
+    /// <summary>
+    /// 目标平台编号
+    /// </summary>
+    public long? PlatformId { get; set; }
 }

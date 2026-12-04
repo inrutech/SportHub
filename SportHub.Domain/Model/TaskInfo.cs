@@ -25,7 +25,7 @@ public partial class TaskInfo
     /// <summary>
     /// 目标平台
     /// </summary>
-    public SourceCode? TargetSourceCode { get; set; }
+    public long? PlatformId { get; set; }
 
     /// <summary>
     /// 倍数，若方向则为负数

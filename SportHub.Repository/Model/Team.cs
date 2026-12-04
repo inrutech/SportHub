@@ -18,11 +18,11 @@ public partial class Team
 
     public string? NameZhTw { get; set; }
 
-    public string? SourceArrayJson { get; set; }
-
     public long Flag { get; set; }
 
     public long CreatedTime { get; set; }
 
     public long UpdatedTime { get; set; }
+
+    public string? PlatformArrayJson { get; set; }
 }

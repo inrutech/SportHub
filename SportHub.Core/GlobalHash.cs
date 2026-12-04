@@ -12,6 +12,8 @@ public class GlobalHash
 
     public const long IMApiKey = 10010;
 
+    public const long CloudSecretKey = 10020;
+
     #endregion
 
 

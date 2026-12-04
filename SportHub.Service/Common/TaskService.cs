@@ -32,7 +32,7 @@ namespace SportHub.Service.Common
                 Id = info.Id,
                 OrderId = info.OrderId,
                 OrderLegIdList = info.OrderLegIdList,
-                TargetSourceCode = (info.TargetSourceCode ?? 0).ToEnum(SourceCode.None),
+                PlatformId = info.PlatformId,
                 ProcessCode = (info.ProcessCode ?? 0).ToEnum(ProcessCode.None),
                 Ratio = info.Ratio,
                 CreatedTime = info.CreatedTime,

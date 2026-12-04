@@ -41,7 +41,7 @@ namespace SportHub.Service.Common
                 ShortNameEn = info.ShortNameEn,
                 ShortNameZhCn = info.ShortNameZhCn,
                 ShortNameZhTw = info.ShortNameZhTw,
-                SourceArray = info.SourceArray,
+                PlatformArray = info.PlatformArray,
                 CreatedTime = info.CreatedTime,
                 UpdatedTime = info.UpdatedTime,
                 Disabled = (info.Flag & (long)CommonCode.Disabled) > 0,

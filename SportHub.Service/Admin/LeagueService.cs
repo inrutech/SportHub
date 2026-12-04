@@ -77,9 +77,9 @@ public class LeagueService(IServiceProvider provider) : BaseService(provider)
                 2 => (long)LeagueCode.CUP,
                 _ => (long)LeagueCode.None
             },
-            SourceArray = new Dictionary<long, string>
+            PlatformArray = new Dictionary<long, string>
             {
-                [(long)SourceCode.IM] = x.Id.ToString()
+                [(long)PlatformCode.IM] = x.Id.ToString()
             }
         }).ToList();
         var leagueOldList = await DB.League.ToListAsync();
@@ -107,7 +107,7 @@ public class LeagueService(IServiceProvider provider) : BaseService(provider)
             league.CountryZhCn = item.CountryZhCn;
             league.CountryZhTw = item.CountryZhTw;
             league.LeagueCode = item.LeagueCode;
-            league.SourceArray = item.SourceArray;
+            league.PlatformArray = item.PlatformArray;
             league.UpdatedTime = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
         }
         await DB.SaveChangesAsync();

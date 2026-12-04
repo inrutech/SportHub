@@ -25,6 +25,8 @@ public partial class DBContext : DbContext
 
     public virtual DbSet<OrderLeg> OrderLeg { get; set; }
 
+    public virtual DbSet<Platform> Platform { get; set; }
+
     public virtual DbSet<Task> Task { get; set; }
 
     public virtual DbSet<Team> Team { get; set; }
@@ -101,10 +103,10 @@ public partial class DBContext : DbContext
             entity.Property(e => e.NameEn).HasMaxLength(256);
             entity.Property(e => e.NameZhCn).HasMaxLength(256);
             entity.Property(e => e.NameZhTw).HasMaxLength(256);
+            entity.Property(e => e.PlatformArrayJson).HasColumnType("jsonb");
             entity.Property(e => e.ShortNameEn).HasMaxLength(256);
             entity.Property(e => e.ShortNameZhCn).HasMaxLength(256);
             entity.Property(e => e.ShortNameZhTw).HasMaxLength(256);
-            entity.Property(e => e.SourceArrayJson).HasColumnType("jsonb");
         });
 
         modelBuilder.Entity<Match>(entity =>
@@ -168,6 +170,28 @@ public partial class DBContext : DbContext
             entity.Property(e => e.SourceNo).HasComment("源编号");
         });
 
+        modelBuilder.Entity<Platform>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("Platform_pkey");
+
+            entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.Alias)
+                .HasMaxLength(256)
+                .HasComment("别名");
+            entity.Property(e => e.Keyword)
+                .HasMaxLength(256)
+                .HasComment("关键词");
+            entity.Property(e => e.Password)
+                .HasMaxLength(256)
+                .HasComment("密码");
+            entity.Property(e => e.SiteLink)
+                .HasMaxLength(256)
+                .HasComment("网站链接");
+            entity.Property(e => e.UserName)
+                .HasMaxLength(256)
+                .HasComment("用户名");
+        });
+
         modelBuilder.Entity<Task>(entity =>
         {
             entity.HasKey(e => e.Id).HasName("Task_pkey");
@@ -176,10 +200,10 @@ public partial class DBContext : DbContext
             entity.Property(e => e.ClientId).HasComment("客户端编号");
             entity.Property(e => e.OrderId).HasComment("订单编号");
             entity.Property(e => e.OrderLegIdList).HasComment("订单腿编号");
+            entity.Property(e => e.PlatformId).HasComment("目标平台编号");
             entity.Property(e => e.Ratio)
                 .HasPrecision(19, 4)
                 .HasComment("倍数,,如果方向则选择负数");
-            entity.Property(e => e.TargetSourceCode).HasComment("目标平台");
         });
 
         modelBuilder.Entity<Team>(entity =>
@@ -191,7 +215,7 @@ public partial class DBContext : DbContext
             entity.Property(e => e.NameEn).HasMaxLength(256);
             entity.Property(e => e.NameZhCn).HasMaxLength(256);
             entity.Property(e => e.NameZhTw).HasMaxLength(256);
-            entity.Property(e => e.SourceArrayJson).HasColumnType("jsonb");
+            entity.Property(e => e.PlatformArrayJson).HasColumnType("jsonb");
         });
 
         OnModelCreatingPartial(modelBuilder);

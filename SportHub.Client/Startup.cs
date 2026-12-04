@@ -1,12 +1,7 @@
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 
-using SportHub.Repository.Model;
 using SportHub.Worker.Client;
-
-using System.ComponentModel;
 
 using Zero.Core.Extensions;
 
@@ -25,6 +20,9 @@ public static class Startup
         builder.Services.AddAssembly("SportHub.Domain");
 
         builder.Services.AddHostedService<InitWorker>();
+        builder.Services.AddHostedService<PingWorker>();
+        builder.Services.AddHostedService<SyncWorker>();
+        builder.Services.AddHostedService<TaskWorker>();
 
     }
 }

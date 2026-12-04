@@ -61,7 +61,7 @@ public class TaskService(IServiceProvider provider) : BaseService(provider)
             Id = Snowflake.NewID(),
             OrderId = request.OrderId,
             OrderLegIdList = request.OrderLegIdList,
-            TargetSourceCode = (long)request.TargetSourceCode,
+            PlatformId = request.PlatformId,
             ProcessCode = (long)ProcessCode.Queued,
             Flag = 0,
             CreatedTime = now,
