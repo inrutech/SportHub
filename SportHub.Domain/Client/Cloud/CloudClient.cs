@@ -124,7 +124,7 @@ public partial class CloudClient(IServiceProvider service)
 
     protected string RenderUrl(string action, Dictionary<string, object?>? args = null)
     {
-        var url = $"{CloudConfig.Sechema}://{CloudConfig.Domain}/client{action}";
+        var url = $"{CloudConfig.Sechema}://{CloudConfig.Domain}/api/cloud{action}";
         if (args?.Count > 0)
         {
             var query = string.Join("&", args.Where(a => a.Value != null).Select(a => $"{a.Key}={Uri.EscapeDataString(a.Value?.ToString() ?? string.Empty)}"));

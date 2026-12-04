@@ -51,7 +51,7 @@ namespace SportHub.Worker.Client
                 ClientId = ClientContext.ClientId,
                 Version = assembly.GetName().Version,
                 HostName = Dns.GetHostName(),
-                CurrentTaskId = ClientContext.TaskInfo.Id
+                CurrentTaskId = ClientContext.TaskInfo?.Id
             };
             var r = await CloudClient.ClientPingAsync(request);
             if (r.OccurError)

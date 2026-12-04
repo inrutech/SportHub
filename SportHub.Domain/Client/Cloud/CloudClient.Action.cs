@@ -27,6 +27,10 @@ public partial class CloudClient
     /// <returns></returns>
     public Task<SysResult<GetResponse>> TaskGetAsync(GetRequest request)
     {
-        return PostAsync<GetResponse>("/Task/Get", payload: request.ToJson());
+        var args = new Dictionary<string, object?>
+        {
+            { "clientId", request.ClientId }
+        };
+        return GetAsync<GetResponse>("/Task/Get", args);
     }
 }
