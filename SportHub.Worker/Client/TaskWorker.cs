@@ -4,9 +4,11 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Playwright;
 
 using Task = System.Threading.Tasks.Task;
+
 using SportHub.Domain.Context;
 
 using Zero.Core.Extensions;
+using SportHub.Domain.Cloud.Request.Task;
 
 namespace SportHub.Worker.Client
 {
@@ -20,10 +22,9 @@ namespace SportHub.Worker.Client
         /// <returns></returns>
         protected override async Task ProcessAsync(CancellationToken stoppingToken)
         {
-            var succ = false;
             try
             {
-                succ = await HandleAsync(stoppingToken);
+                await HandleAsync(stoppingToken);
             }
             catch (DbUpdateConcurrencyException ex)
             {
@@ -37,18 +38,37 @@ namespace SportHub.Worker.Client
             }
             finally
             {
-                if (!succ)
-                {
-                    await Task.Delay(TimeSpan.FromSeconds(1), stoppingToken);
-                }
+                await Task.Delay(TimeSpan.FromSeconds(10), stoppingToken);
             }
         }
 
-        private async Task<bool> HandleAsync(CancellationToken stoppingToken)
+        private async Task HandleAsync(CancellationToken stoppingToken)
         {
+            if (ClientContext.EdgeBrowser == null)
+            {
+                return;
+            }
+            if (ClientContext.TaskInfo == null)
+            {
+                return;
+            }
 
-            return true;
+            _logger.LogCustom($"{ClientContext.TaskInfo.Id}创建启动.", LogPath);
+
+            _logger.LogCustom($"{ClientContext.TaskInfo.Id}创建完成.", LogPath);
         }
 
+        // private ContextClient? GetContextClient(string? bankName, SourceCode? accountCode)
+        // {
+        //     var scope = _services.CreateAsyncScope();
+        //     switch (bankName, accountCode)
+        //     {
+        //         case ("IOB", AccountCode.Corporate):
+        //             return scope.ServiceProvider.GetService<IOBCorporateClient>();
+
+
+        //     }
+        //     return null;
+        // }
     }
 }

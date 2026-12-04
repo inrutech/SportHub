@@ -1,20 +1,13 @@
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
 using SportHub.Core.Helper;
 using SportHub.Domain.Cloud.Request.Client;
 
-using System;
-using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
 using System.Net;
 using System.Reflection;
-using System.Text;
-using System.Threading.Tasks;
 
 using Zero.Core.Extensions;
-using Zero.Core.Util;
 
 namespace SportHub.Worker.Client
 {
@@ -58,9 +51,9 @@ namespace SportHub.Worker.Client
                 ClientId = ClientContext.ClientId,
                 Version = assembly.GetName().Version,
                 HostName = Dns.GetHostName(),
-                CurrentTaskId = ClientContext.CurrentTaskId
+                CurrentTaskId = ClientContext.TaskInfo.Id
             };
-            var r = await CloudClient.PingAsync(request);
+            var r = await CloudClient.ClientPingAsync(request);
             if (r.OccurError)
             {
                 ClientContext.IsConnected = false;

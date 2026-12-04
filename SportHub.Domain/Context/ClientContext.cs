@@ -1,6 +1,8 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Playwright;
 
+using SportHub.Domain.Model;
+
 using System.Collections.Generic;
 
 using Zero.Core.Attribute;
@@ -17,7 +19,12 @@ public class ClientContext
 
     public IBrowser? EdgeBrowser { get; set; }
 
-    public long? CurrentTaskId { get; set; }
+    public TaskInfo? TaskInfo { get; set; }
+    public OrderInfo? OrderInfo { get; set; }
+    public List<OrderLegInfo?> OrderLegList { get; set; }
+    public List<LeagueInfo?> LeagueList { get; set; }
+    public List<TeamInfo?> TeamList { get; set; }
+    public List<MatchInfo?> MatchList { get; set; }
 
     public bool IsConnected { get; set; }
 }
