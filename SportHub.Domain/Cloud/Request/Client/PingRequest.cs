@@ -14,9 +14,8 @@ public class PingRequest
     public string? HostName { get; set; }
 
     /// <summary>
-    /// 页面数
+    /// 当前任务编号
     /// </summary>
-    [Required]
     public long? CurrentTaskId { get; set; }
 
     /// <summary>

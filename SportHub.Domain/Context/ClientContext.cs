@@ -3,6 +3,8 @@ using Microsoft.Playwright;
 
 using SportHub.Domain.Model;
 
+using System.Diagnostics;
+
 using Zero.Core.Attribute;
 
 namespace SportHub.Domain.Context;

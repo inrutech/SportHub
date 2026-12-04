@@ -54,6 +54,7 @@ namespace SportHub.Worker.Client
             if (ClientContext.Counter == null)
             {
                 ClientContext.Counter = new PerformanceCounter("Processor", "% Processor Time", "_Total") { MachineName = "." };
+                _ = ClientContext.Counter.NextValue();
             }
             if (ClientContext.ClientId == 0)
             {
