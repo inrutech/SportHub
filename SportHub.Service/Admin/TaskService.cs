@@ -25,8 +25,10 @@ public class TaskService(IServiceProvider provider) : BaseService(provider)
         var list = await query
             .OrderByDescending(x => x.CreatedTime)
             .ToListAsync();
+        var platformIdList = list.Where(x => x.PlatformId.HasValue).Select(x => x.PlatformId!.Value).Distinct().ToList();
         var orderIdList = list.Select(x => x.OrderId).Distinct().ToList();
         var orderLegIdList = list.SelectMany(x => x.OrderLegIdList).Distinct().ToList();
+        var platformList = await DB.Platform.AsNoTracking().Where(x => platformIdList.Contains(x.Id)).ToListAsync();
         var orderList = await DB.Order.Where(x => orderIdList.Contains(x.Id)).ToListAsync();
         var legList = await DB.OrderLeg.AsNoTracking().Where(x => orderLegIdList.Contains(x.Id)).ToListAsync();
 
@@ -41,6 +43,7 @@ public class TaskService(IServiceProvider provider) : BaseService(provider)
         var result = list.Select(x => new TaskPageResponse
         {
             TaskInfo = TaskService.RenderTaskInfo(x),
+            PlatformInfo = PlatformService.RenderPlatformInfo(platformList.FirstOrDefault(p => p.Id == x.PlatformId)),
             OrderInfo = OrderService.RenderOrderInfo(orderList.FirstOrDefault(o => o.Id == x.OrderId)),
             OrderLegList = legList.Where(l => x.OrderLegIdList.Contains(l.Id)).Select(OrderLegService.RenderOrderLegInfo).ToList(),
             LeagueList = leagueList.Select(LeagueService.RenderLeagueInfo).ToList(),

@@ -51,6 +51,8 @@ public partial class BaseService(IServiceProvider provider)
 
     public TeamService TeamService => _provider.GetRequiredService<TeamService>();
 
+    public PlatformService PlatformService => _provider.GetRequiredService<PlatformService>();
+
     public MatchService MatchService => _provider.GetRequiredService<MatchService>();
 
     public OrderService OrderService => _provider.GetRequiredService<OrderService>();
