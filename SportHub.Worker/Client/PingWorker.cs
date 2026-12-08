@@ -10,7 +10,7 @@ using Zero.Core.Extensions;
 
 namespace SportHub.Worker.Client
 {
-    public class PingWorker(ILogger<PingWorker> logger, IServiceProvider services) : BaseWorker(logger, services, TimeSpan.FromSeconds(8))
+    public class PingWorker(ILogger<PingWorker> logger, IServiceProvider services) : BaseWorker(logger, services, TimeSpan.FromSeconds(10))
     {
 
         protected override async Task ProcessAsync(CancellationToken stoppingToken)
