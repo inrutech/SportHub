@@ -37,4 +37,9 @@ public partial class Platform
     public long CreatedTime { get; set; }
 
     public long UpdatedTime { get; set; }
+
+    /// <summary>
+    /// 平台类型
+    /// </summary>
+    public long? PlatformCode { get; set; }
 }

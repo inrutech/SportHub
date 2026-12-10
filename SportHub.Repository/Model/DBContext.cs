@@ -96,17 +96,32 @@ public partial class DBContext : DbContext
             entity.HasKey(e => e.Id).HasName("StandardLeagues_pkey");
 
             entity.Property(e => e.Id).ValueGeneratedNever();
-            entity.Property(e => e.CountryEn).HasMaxLength(256);
-            entity.Property(e => e.CountryZhCn).HasMaxLength(256);
-            entity.Property(e => e.CountryZhTw).HasMaxLength(256);
-            entity.Property(e => e.LeagueCode).HasComment("联赛代码枚举（LEAGUE/CUP/SUPER/INTERNATIONAL）");
-            entity.Property(e => e.NameEn).HasMaxLength(256);
-            entity.Property(e => e.NameZhCn).HasMaxLength(256);
-            entity.Property(e => e.NameZhTw).HasMaxLength(256);
-            entity.Property(e => e.PlatformArrayJson).HasColumnType("jsonb");
-            entity.Property(e => e.ShortNameEn).HasMaxLength(256);
-            entity.Property(e => e.ShortNameZhCn).HasMaxLength(256);
-            entity.Property(e => e.ShortNameZhTw).HasMaxLength(256);
+            entity.Property(e => e.AreaCode).HasComment("	0:International\r\n1:Europe\r\n2: America\r\n3: Asia\r\n4: Oceania\r\n5: Africa");
+            entity.Property(e => e.Color)
+                .HasMaxLength(256)
+                .HasComment("颜色");
+            entity.Property(e => e.Country)
+                .HasMaxLength(256)
+                .HasComment("国家");
+            entity.Property(e => e.CountryCode).HasComment("国家编码");
+            entity.Property(e => e.CountryLogo)
+                .HasMaxLength(256)
+                .HasComment("国家图片");
+            entity.Property(e => e.CurrentRound).HasComment("当前轮数");
+            entity.Property(e => e.LeagueCode).HasComment("1: League\r\n2: Cup");
+            entity.Property(e => e.Logo)
+                .HasMaxLength(256)
+                .HasComment("图片");
+            entity.Property(e => e.Name)
+                .HasMaxLength(256)
+                .HasComment("名字");
+            entity.Property(e => e.ShortName)
+                .HasMaxLength(256)
+                .HasComment("短名字");
+            entity.Property(e => e.SubLeagueName)
+                .HasMaxLength(256)
+                .HasComment("子联赛名字");
+            entity.Property(e => e.TotalRound).HasComment("总轮数");
         });
 
         modelBuilder.Entity<Match>(entity =>
@@ -184,6 +199,7 @@ public partial class DBContext : DbContext
             entity.Property(e => e.Password)
                 .HasMaxLength(256)
                 .HasComment("密码");
+            entity.Property(e => e.PlatformCode).HasComment("平台类型");
             entity.Property(e => e.SiteLink)
                 .HasMaxLength(256)
                 .HasComment("网站链接");
@@ -211,11 +227,30 @@ public partial class DBContext : DbContext
             entity.HasKey(e => e.Id).HasName("StandardTeams_pkey");
 
             entity.Property(e => e.Id).ValueGeneratedNever();
-            entity.Property(e => e.LeagueId).HasComment("联盟编号");
-            entity.Property(e => e.NameEn).HasMaxLength(256);
-            entity.Property(e => e.NameZhCn).HasMaxLength(256);
-            entity.Property(e => e.NameZhTw).HasMaxLength(256);
-            entity.Property(e => e.PlatformArrayJson).HasColumnType("jsonb");
+            entity.Property(e => e.Address)
+                .HasMaxLength(256)
+                .HasComment("地址");
+            entity.Property(e => e.Area)
+                .HasMaxLength(256)
+                .HasComment("区域");
+            entity.Property(e => e.Capacity).HasComment("容量");
+            entity.Property(e => e.Coach)
+                .HasMaxLength(256)
+                .HasComment("教练");
+            entity.Property(e => e.CountryLogo)
+                .HasMaxLength(256)
+                .HasComment("国家图片,只有国家队才有");
+            entity.Property(e => e.FoundingTime).HasComment("成立日期");
+            entity.Property(e => e.Logo).HasMaxLength(256);
+            entity.Property(e => e.Name)
+                .HasMaxLength(256)
+                .HasComment("名称");
+            entity.Property(e => e.Venue)
+                .HasMaxLength(256)
+                .HasComment("主场名称");
+            entity.Property(e => e.Website)
+                .HasMaxLength(256)
+                .HasComment("网站");
         });
 
         OnModelCreatingPartial(modelBuilder);

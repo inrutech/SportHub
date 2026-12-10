@@ -9,6 +9,7 @@ using Zero.Core.Extensions;
 using Zero.Core.Inject;
 using SportHub.Domain.Context;
 using SportHub.Domain.Client.Cloud;
+using SportHub.Domain.Client.ISport;
 
 namespace SportHub.Worker;
 
@@ -43,6 +44,8 @@ public class BaseWorker(ILogger<BaseWorker> logger, IServiceProvider services, T
     protected ClientContext ClientContext => _services.GetRequiredService<ClientContext>();
 
     protected CloudClient CloudClient => _services.GetRequiredService<CloudClient>();
+
+    protected ISportClient ISportClient => _services.GetRequiredService<ISportClient>();
 
     /// <summary>
     /// 任务入口    

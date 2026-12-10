@@ -7,16 +7,7 @@ public partial class Team
 {
     public long Id { get; set; }
 
-    /// <summary>
-    /// 联盟编号
-    /// </summary>
     public long? LeagueId { get; set; }
-
-    public string? NameEn { get; set; }
-
-    public string? NameZhCn { get; set; }
-
-    public string? NameZhTw { get; set; }
 
     public long Flag { get; set; }
 
@@ -24,5 +15,50 @@ public partial class Team
 
     public long UpdatedTime { get; set; }
 
-    public string? PlatformArrayJson { get; set; }
+    /// <summary>
+    /// 名称
+    /// </summary>
+    public string? Name { get; set; }
+
+    public string? Logo { get; set; }
+
+    /// <summary>
+    /// 成立日期
+    /// </summary>
+    public long? FoundingTime { get; set; }
+
+    /// <summary>
+    /// 地址
+    /// </summary>
+    public string? Address { get; set; }
+
+    /// <summary>
+    /// 区域
+    /// </summary>
+    public string? Area { get; set; }
+
+    /// <summary>
+    /// 主场名称
+    /// </summary>
+    public string? Venue { get; set; }
+
+    /// <summary>
+    /// 容量
+    /// </summary>
+    public long? Capacity { get; set; }
+
+    /// <summary>
+    /// 教练
+    /// </summary>
+    public string? Coach { get; set; }
+
+    /// <summary>
+    /// 网站
+    /// </summary>
+    public string? Website { get; set; }
+
+    /// <summary>
+    /// 国家图片,只有国家队才有
+    /// </summary>
+    public string? CountryLogo { get; set; }
 }

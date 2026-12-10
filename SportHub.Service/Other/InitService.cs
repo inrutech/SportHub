@@ -101,4 +101,40 @@ public class InitService(IServiceProvider provider) : BaseService(provider)
 
         return Result(true);
     }
+
+    public async Task<SysResult<bool>> InitLeagueAsync()
+    {
+        var r = await ISportClient.LeageGetAsync();
+        if (r.OccurError)
+        {
+            return Result(false, ErrorCode.USER_CUSTOM, "获取联赛列表失败");
+        }
+
+        await DB.League.ExecuteDeleteAsync();
+
+        var list = r.Result.Data.Select(x => new League
+        {
+            Id = x.LeagueId,
+            Name = x.Name,
+            ShortName = x.ShortName,
+            AreaCode = x.AreaId,
+            Color = x.Color,
+            Country = x.Country,
+            CountryCode = x.CountryId,
+            CountryLogo = x.CountryLogo,
+            CurrentRound = x.CurrentRound,
+            LeagueCode = x.LeagueId,
+            Logo = x.Logo,
+            SubLeagueName = x.SubLeagueName,
+            TotalRound = x.TotalRound,
+            Flag = 0,
+            CreatedTime = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
+            UpdatedTime = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()
+        }).ToList();
+        // 这里可以根据需要将联赛列表保存到数据库中
+        await DB.League.AddRangeAsync(list);
+        await DB.SaveChangesAsync();
+
+        return Result(true);
+    }
 }

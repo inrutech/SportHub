@@ -37,13 +37,14 @@ namespace SportHub.Worker.Cloud
             {
                 if (!succ)
                 {
-                    await Task.Delay(TimeSpan.FromSeconds(1), stoppingToken);
+                    await Task.Delay(TimeSpan.FromHours(1), stoppingToken);
                 }
             }
         }
 
         private async Task<bool> HandleAsync(CancellationToken stoppingToken)
         {
+            ISportClient.
             return true;
         }
     }

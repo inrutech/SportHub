@@ -9,10 +9,10 @@ public partial class League
 {
     [Timestamp] public uint _version { get; set; }
 
-    [NotMapped]
-    public Dictionary<long, string>? PlatformArray
-    {
-        get => PlatformArrayJson?.DeserializeJson<Dictionary<long, string>>();
-        set => PlatformArrayJson = value?.ToJson();
-    }
+    // [NotMapped]
+    // public Dictionary<long, string>? PlatformArray
+    // {
+    //     get => PlatformArrayJson?.DeserializeJson<Dictionary<long, string>>();
+    //     set => PlatformArrayJson = value?.ToJson();
+    // }
 }

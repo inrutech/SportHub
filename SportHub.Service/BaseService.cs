@@ -4,6 +4,7 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 
 using SportHub.Domain.Client.IM;
+using SportHub.Domain.Client.ISport;
 using SportHub.Domain.Context;
 using SportHub.Repository.Model;
 using SportHub.Service.Common;
@@ -40,6 +41,8 @@ public partial class BaseService(IServiceProvider provider)
     public LoginContext<Repository.Model.Admin> AdminContext => _provider.GetRequiredService<LoginContext<Repository.Model.Admin>>();
 
     public IMClient IMClient => _provider.GetService<IMClient>()!;
+
+    public ISportClient ISportClient => _provider.GetService<ISportClient>()!;
 
     public ConfigService ConfigService => _provider.GetRequiredService<ConfigService>();
 
