@@ -36,4 +36,10 @@ public class TeamResponse
 
     [JsonPropertyName("website")]
     public string Website { get; set; }
+
+    [JsonPropertyName("isNational")]
+    public bool? IsNational { get; set; }
+
+    [JsonPropertyName("country_logo")]
+    public string? CountryLogo { get; set; }
 }

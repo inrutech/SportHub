@@ -23,11 +23,6 @@ public partial class Team
     public string? Logo { get; set; }
 
     /// <summary>
-    /// 成立日期
-    /// </summary>
-    public long? FoundingTime { get; set; }
-
-    /// <summary>
     /// 地址
     /// </summary>
     public string? Address { get; set; }
@@ -61,4 +56,9 @@ public partial class Team
     /// 国家图片,只有国家队才有
     /// </summary>
     public string? CountryLogo { get; set; }
+
+    /// <summary>
+    /// 成立日期
+    /// </summary>
+    public string? FoundingDate { get; set; }
 }

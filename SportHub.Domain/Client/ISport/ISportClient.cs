@@ -43,7 +43,7 @@ public partial class ISportClient(IServiceProvider service)
     /// <typeparam name="T">请求设置</typeparam>
     /// <param name="message">HTTP 响应消息</param>
     /// <returns>设置ͽ数</returns>
-    protected virtual async Task<SysResult<T>> ResultAsync<T>(HttpResponseMessage message)
+    protected virtual async Task<SysResult<T>> ResultAsync<T>(HttpResponseMessage message) where T : class
     {
         string r = await message.Content.ReadAsStringAsync();
         Logger?.LogCustom($"result:{r}", _logPath);
@@ -60,7 +60,7 @@ public partial class ISportClient(IServiceProvider service)
         return new SysResult<T>
         {
             Code = ErrorCode.SYS_SUCCESS,
-            Result = default
+            Result = r.DeserializeJson<T>()
         };
     }
 
@@ -70,7 +70,7 @@ public partial class ISportClient(IServiceProvider service)
     /// <typeparam name="T">请求请求</typeparam>
     /// <param name="url">请求 URL</param>
     /// <returns>设备名</returns>
-    public async Task<SysResult<T>> GetAsync<T>(string action, Dictionary<string, object?>? args = null)
+    public async Task<SysResult<T>> GetAsync<T>(string action, Dictionary<string, object?>? args = null) where T : class
     {
         try
         {
@@ -99,7 +99,7 @@ public partial class ISportClient(IServiceProvider service)
     /// <param name="url">请求 URL</param>
     /// <param name="args">请求设置</param>
     /// <returns>设备名</returns>
-    public async Task<SysResult<T>> PostAsync<T>(string action, Dictionary<string, object?>? args = null, Dictionary<string, object?>? payload = null)
+    public async Task<SysResult<T>> PostAsync<T>(string action, Dictionary<string, object?>? args = null, Dictionary<string, object?>? payload = null) where T : class
     {
         try
         {

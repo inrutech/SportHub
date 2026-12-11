@@ -25,14 +25,19 @@ public class TeamService(IServiceProvider provider) : BaseService(provider)
             query = query.Where(x => x.LeagueId == request.LeagueId);
         }
 
-        if (!string.IsNullOrWhiteSpace(request.NameEn))
+        if (!string.IsNullOrWhiteSpace(request.Name))
         {
-            query = query.Where(x => x.NameEn != null && x.NameEn.Contains(request.NameEn));
+            query = query.Where(x => x.Name != null && x.Name.Contains(request.Name));
         }
 
-        if (!string.IsNullOrWhiteSpace(request.NameZhCn))
+        if (!string.IsNullOrWhiteSpace(request.Area))
         {
-            query = query.Where(x => x.NameZhCn != null && x.NameZhCn.Contains(request.NameZhCn));
+            query = query.Where(x => x.Area != null && x.Area.Contains(request.Area));
+        }
+
+        if (!string.IsNullOrWhiteSpace(request.Venue))
+        {
+            query = query.Where(x => x.Venue != null && x.Venue.Contains(request.Venue));
         }
 
         var list = await query.OrderByDescending(x => x.CreatedTime)

@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 
 using SportHub.Core;
+using SportHub.Core.Code;
 using SportHub.Domain.Admin.Request.League;
 using SportHub.Domain.Admin.Response.League;
 using SportHub.Repository.Model;
@@ -22,14 +23,29 @@ public class LeagueService(IServiceProvider provider) : BaseService(provider)
             query = query.Where(x => x.Id == request.Id);
         }
 
-        if (!string.IsNullOrWhiteSpace(request.NameEn))
+        if (!string.IsNullOrWhiteSpace(request.Name))
         {
-            query = query.Where(x => x.NameEn != null && x.NameEn.Contains(request.NameEn));
+            query = query.Where(x => x.Name != null && x.Name.Contains(request.Name));
         }
 
-        if (!string.IsNullOrWhiteSpace(request.NameZhCn))
+        if (!string.IsNullOrWhiteSpace(request.ShortName))
         {
-            query = query.Where(x => x.NameZhCn != null && x.NameZhCn.Contains(request.NameZhCn));
+            query = query.Where(x => x.ShortName != null && x.ShortName.Contains(request.ShortName));
+        }
+
+        if (request.LeagueCode > 0)
+        {
+            query = query.Where(x => x.LeagueCode == request.LeagueCode);
+        }
+
+        if (request.CountryCode > 0)
+        {
+            query = query.Where(x => x.CountryCode == request.CountryCode);
+        }
+
+        if (request.AreaCode > 0)
+        {
+            query = query.Where(x => x.AreaCode == request.AreaCode);
         }
 
         var list = await query.OrderByDescending(x => x.CreatedTime)
@@ -61,27 +77,28 @@ public class LeagueService(IServiceProvider provider) : BaseService(provider)
         var leagueList = leagueListResult.Result.ListData.Select(x => new League
         {
             Id = x.Id,
-            NameEn = x.NameEn,
-            NameZhCn = x.NameChs,
-            NameZhTw = x.NameCht,
-            ShortNameEn = x.NameEnShort,
-            ShortNameZhCn = x.NameChsShort,
-            ShortNameZhTw = x.NameChtShort,
-            CountryId = x.CountryId,
-            CountryEn = x.CountryEn,
-            CountryZhCn = x.CountryCn,
-            CountryZhTw = x.CountryCn,
             LeagueCode = x.Type switch
             {
                 1 => (long)LeagueCode.LEAGUE,
                 2 => (long)LeagueCode.CUP,
                 _ => (long)LeagueCode.None
             },
-            PlatformArray = new Dictionary<long, string>
-            {
-                [(long)PlatformCode.IM] = x.Id.ToString()
-            }
+            Color = x.Color,
+            Logo = x.LeagueLogo,
+            Name = x.NameChs,
+            ShortName = x.NameChsShort,
+            SubLeagueName = x.NameCht,
+            TotalRound = long.TryParse(x.SumRound, out var totalRound) ? totalRound : null,
+            CurrentRound = long.TryParse(x.CurrRound, out var currentRound) ? currentRound : null,
+            CountryCode = x.CountryId,
+            Country = x.CountryCn,
+            CountryLogo = x.CountryLogo,
+            AreaCode = x.AreaId,
+            Flag = 0,
+            CreatedTime = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
+            UpdatedTime = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()
         }).ToList();
+
         var leagueOldList = await DB.League.ToListAsync();
         foreach (var item in leagueList)
         {
@@ -92,25 +109,28 @@ public class LeagueService(IServiceProvider provider) : BaseService(provider)
                 {
                     Id = item.Id,
                     Flag = 0,
-                    CreatedTime = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()
+                    CreatedTime = item.CreatedTime
                 };
                 await DB.League.AddAsync(league);
             }
-            league.NameEn = item.NameEn;
-            league.NameZhCn = item.NameZhCn;
-            league.NameZhTw = item.NameZhTw;
-            league.ShortNameEn = item.ShortNameEn;
-            league.ShortNameZhCn = item.ShortNameZhCn;
-            league.ShortNameZhTw = item.ShortNameZhTw;
-            league.CountryId = item.CountryId;
-            league.CountryEn = item.CountryEn;
-            league.CountryZhCn = item.CountryZhCn;
-            league.CountryZhTw = item.CountryZhTw;
+
             league.LeagueCode = item.LeagueCode;
-            league.PlatformArray = item.PlatformArray;
-            league.UpdatedTime = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+            league.Color = item.Color;
+            league.Logo = item.Logo;
+            league.Name = item.Name;
+            league.ShortName = item.ShortName;
+            league.SubLeagueName = item.SubLeagueName;
+            league.TotalRound = item.TotalRound;
+            league.CurrentRound = item.CurrentRound;
+            league.CountryCode = item.CountryCode;
+            league.Country = item.Country;
+            league.CountryLogo = item.CountryLogo;
+            league.AreaCode = item.AreaCode;
+            league.UpdatedTime = item.UpdatedTime;
         }
+
         await DB.SaveChangesAsync();
+        LeagueService.CacheRemoveLeagueList();
         return Result(true);
     }
 }

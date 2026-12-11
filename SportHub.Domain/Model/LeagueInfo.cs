@@ -18,59 +18,59 @@ public partial class LeagueInfo
     public LeagueCode? LeagueCode { get; set; }
 
     /// <summary>
-    /// 国家编号
+    /// 颜色
     /// </summary>
-    public long? CountryId { get; set; }
+    public string? Color { get; set; }
 
     /// <summary>
-    /// 国家(英文)
+    /// 徽标
     /// </summary>
-    public string? CountryEn { get; set; }
+    public string? Logo { get; set; }
 
     /// <summary>
-    /// 国家(简体中文)
+    /// 联赛名称
     /// </summary>
-    public string? CountryZhCn { get; set; }
+    public string? Name { get; set; }
 
     /// <summary>
-    /// 国家(繁体中文)
+    /// 联赛简称
     /// </summary>
-    public string? CountryZhTw { get; set; }
+    public string? ShortName { get; set; }
 
     /// <summary>
-    /// 联赛名称(英文)
+    /// 子联赛名称
     /// </summary>
-    public string? NameEn { get; set; }
+    public string? SubLeagueName { get; set; }
 
     /// <summary>
-    /// 联赛名称(简体中文)
+    /// 总轮数
     /// </summary>
-    public string? NameZhCn { get; set; }
+    public long? TotalRound { get; set; }
 
     /// <summary>
-    /// 联赛名称(繁体中文)
+    /// 当前轮次
     /// </summary>
-    public string? NameZhTw { get; set; }
+    public long? CurrentRound { get; set; }
 
     /// <summary>
-    /// 联赛简称(英文)
+    /// 国家代码
     /// </summary>
-    public string? ShortNameEn { get; set; }
+    public long? CountryCode { get; set; }
 
     /// <summary>
-    /// 联赛简称(简体中文)
+    /// 国家
     /// </summary>
-    public string? ShortNameZhCn { get; set; }
+    public string? Country { get; set; }
 
     /// <summary>
-    /// 联赛简称(繁体中文)
+    /// 国家徽标
     /// </summary>
-    public string? ShortNameZhTw { get; set; }
+    public string? CountryLogo { get; set; }
 
     /// <summary>
-    /// 数据源映射
+    /// 区域代码
     /// </summary>
-    public Dictionary<long, string>? PlatformArray { get; set; }
+    public long? AreaCode { get; set; }
 
     /// <summary>
     /// 创建时间

@@ -33,4 +33,10 @@ public class InitController(InitService service) : BaseController
     {
         return service.InitLeagueAsync();
     }
+
+    [HttpPost("InitTeam")]
+    public Task<SysResult<bool>> InitTeamAsync()
+    {
+        return service.InitTeamAsync();
+    }
 }

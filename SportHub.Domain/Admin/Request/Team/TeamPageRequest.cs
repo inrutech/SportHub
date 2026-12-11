@@ -8,7 +8,9 @@ public class TeamPageRequest : PageRequest
 
     public long? LeagueId { get; set; }
 
-    public string? NameEn { get; set; }
+    public string? Name { get; set; }
 
-    public string? NameZhCn { get; set; }
+    public string? Area { get; set; }
+
+    public string? Venue { get; set; }
 }

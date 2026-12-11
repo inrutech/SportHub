@@ -240,7 +240,9 @@ public partial class DBContext : DbContext
             entity.Property(e => e.CountryLogo)
                 .HasMaxLength(256)
                 .HasComment("国家图片,只有国家队才有");
-            entity.Property(e => e.FoundingTime).HasComment("成立日期");
+            entity.Property(e => e.FoundingDate)
+                .HasMaxLength(256)
+                .HasComment("成立日期");
             entity.Property(e => e.Logo).HasMaxLength(256);
             entity.Property(e => e.Name)
                 .HasMaxLength(256)

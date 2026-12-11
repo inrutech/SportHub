@@ -26,6 +26,12 @@ public partial class ISportClient
     /// <returns></returns>
     public Task<SysResult<ResultInfo<TeamResponse>>> TeamGetAsync()
     {
+        // var data = await File.ReadAllTextAsync(@"d:\1.txt");
+        // return new SysResult<ResultInfo<TeamResponse>>
+        // {
+        //     Code = ErrorCode.SYS_SUCCESS,
+        //     Result = data.DeserializeJson<ResultInfo<TeamResponse>>()
+        // };
         return GetAsync<ResultInfo<TeamResponse>>("/sport/football/team");
     }
 }

@@ -6,7 +6,13 @@ public class LeaguePageRequest : PageRequest
 {
     public long? Id { get; set; }
 
-    public string? NameEn { get; set; }
+    public string? Name { get; set; }
 
-    public string? NameZhCn { get; set; }
+    public string? ShortName { get; set; }
+
+    public long? LeagueCode { get; set; }
+
+    public long? CountryCode { get; set; }
+
+    public long? AreaCode { get; set; }
 }

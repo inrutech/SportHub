@@ -185,28 +185,36 @@ public class OrderService(IServiceProvider provider) : BaseService(provider)
 
     private async Task<League?> ResolveLeagueAsync(List<League> leagueList, string? leagueNameChs, string? leagueNameEn)
     {
-        var nameCHS = leagueNameChs.Trim();
-        var nameEN = leagueNameEn?.Trim();
-        var league = leagueList.FirstOrDefault(x =>
-            (!string.IsNullOrWhiteSpace(x.NameZhCn) && x.NameZhCn == nameCHS) ||
-            (!string.IsNullOrWhiteSpace(x.NameZhTw) && x.NameZhTw == nameCHS) ||
-            (!string.IsNullOrWhiteSpace(x.NameEn) && x.NameEn == nameEN) ||
-            (!string.IsNullOrWhiteSpace(x.ShortNameZhCn) && x.ShortNameZhCn == nameCHS) ||
-            (!string.IsNullOrWhiteSpace(x.ShortNameZhTw) && x.ShortNameZhTw == nameCHS) ||
-            (!string.IsNullOrWhiteSpace(x.ShortNameEn) && x.ShortNameEn == nameEN));
+        var nameChs = leagueNameChs?.Trim();
+        var nameEn = leagueNameEn?.Trim();
 
-        return league;
+        return leagueList.FirstOrDefault(x =>
+            (!string.IsNullOrWhiteSpace(nameChs) &&
+                ((!string.IsNullOrWhiteSpace(x.Name) && x.Name == nameChs) ||
+                 (!string.IsNullOrWhiteSpace(x.ShortName) && x.ShortName == nameChs) ||
+                 (!string.IsNullOrWhiteSpace(x.SubLeagueName) && x.SubLeagueName == nameChs))) ||
+            (!string.IsNullOrWhiteSpace(nameEn) &&
+                ((!string.IsNullOrWhiteSpace(x.Name) && x.Name == nameEn) ||
+                 (!string.IsNullOrWhiteSpace(x.ShortName) && x.ShortName == nameEn))));
     }
 
-    private async Task<Team> EnsureTeamAsync(List<Team> teamList, string? teamNameChs, string? teamNameEN, long? leagueId)
+    private async Task<Team?> EnsureTeamAsync(List<Team> teamList, string? teamNameChs, string? teamNameEn, long? leagueId)
     {
-        var nameCHS = teamNameChs.Trim();
-        var nameEN = teamNameEN?.Trim();
+        var name = teamNameChs?.Trim();
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            name = teamNameEn?.Trim();
+        }
+
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            return null;
+        }
+
         var team = teamList.FirstOrDefault(x =>
             x.LeagueId == leagueId &&
-            ((x.NameZhCn != null && x.NameZhCn == nameCHS) ||
-             (x.NameZhTw != null && x.NameZhTw == nameCHS) ||
-             (x.NameEn != null && x.NameEn == nameEN)));
+            !string.IsNullOrWhiteSpace(x.Name) &&
+            x.Name == name);
 
         if (team == null)
         {
@@ -215,9 +223,7 @@ public class OrderService(IServiceProvider provider) : BaseService(provider)
             {
                 Id = Snowflake.NewID(),
                 LeagueId = leagueId,
-                NameEn = teamNameEN,
-                NameZhCn = teamNameChs,
-                NameZhTw = teamNameChs,
+                Name = name,
                 Flag = 0,
                 CreatedTime = createdAt,
                 UpdatedTime = createdAt
@@ -225,6 +231,7 @@ public class OrderService(IServiceProvider provider) : BaseService(provider)
             await DB.Team.AddAsync(team);
             teamList.Add(team);
         }
+
         return team;
     }
 

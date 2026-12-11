@@ -10,6 +10,7 @@ using SportHub.Domain.Client.IM.Response;
 using SportHub.Domain.Other.Request;
 using SportHub.Repository.Model;
 
+using Zero.Core.Extensions;
 using Zero.Core.Result;
 using Zero.Core.Util;
 
@@ -109,9 +110,7 @@ public class InitService(IServiceProvider provider) : BaseService(provider)
         {
             return Result(false, ErrorCode.USER_CUSTOM, "获取联赛列表失败");
         }
-
         await DB.League.ExecuteDeleteAsync();
-
         var list = r.Result.Data.Select(x => new League
         {
             Id = x.LeagueId,
@@ -123,7 +122,7 @@ public class InitService(IServiceProvider provider) : BaseService(provider)
             CountryCode = x.CountryId,
             CountryLogo = x.CountryLogo,
             CurrentRound = x.CurrentRound,
-            LeagueCode = x.LeagueId,
+            LeagueCode = x.Type,
             Logo = x.Logo,
             SubLeagueName = x.SubLeagueName,
             TotalRound = x.TotalRound,
@@ -133,6 +132,40 @@ public class InitService(IServiceProvider provider) : BaseService(provider)
         }).ToList();
         // 这里可以根据需要将联赛列表保存到数据库中
         await DB.League.AddRangeAsync(list);
+        await DB.SaveChangesAsync();
+
+        return Result(true);
+    }
+
+    public async Task<SysResult<bool>> InitTeamAsync()
+    {
+        var r = await ISportClient.TeamGetAsync();
+        if (r.OccurError)
+        {
+            return Result(false, ErrorCode.USER_CUSTOM, "获取球队列表失败");
+        }
+
+        await DB.Team.ExecuteDeleteAsync();
+        var list = r.Result.Data.Select(x => new Team
+        {
+            Id = x.TeamId,
+            Name = x.Name,
+            Address = x.Address,
+            Area = x.Area,
+            Capacity = x.Capacity,
+            Coach = x.Coach,
+            CountryLogo = x.Logo,
+            FoundingDate = x.FoundingDate,
+            Logo = x.Logo,
+            LeagueId = x.LeagueId,
+            Venue = x.Venue,
+            Website = x.Website,
+            Flag = 0,
+            CreatedTime = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
+            UpdatedTime = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()
+        }).ToList();
+        // 这里可以根据需要将联赛列表保存到数据库中
+        await DB.Team.AddRangeAsync(list);
         await DB.SaveChangesAsync();
 
         return Result(true);
