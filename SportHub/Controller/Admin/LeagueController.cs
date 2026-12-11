@@ -21,11 +21,11 @@ public class LeagueController(LeagueService service) : BaseController
         return service.PageAsync(request);
     }
 
-    [AdminValid]
-    [HttpPost("SyncLeague")]
-    public Task<SysResult<bool>> SyncLeagueAsync()
-    {
-        return service.SyncLeagueAsync();
-    }
+    // [AdminValid]
+    // [HttpPost("SyncLeague")]
+    // public Task<SysResult<bool>> SyncLeagueAsync()
+    // {
+    //     return service.SyncLeagueAsync();
+    // }
 
 }

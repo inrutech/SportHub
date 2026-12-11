@@ -7,6 +7,7 @@ using System.Text;
 
 using Zero.Core.Attribute;
 using Zero.Core.Extensions;
+using Zero.Core.Inject;
 using Zero.Core.Result;
 using Zero.Core.Util;
 
@@ -30,16 +31,10 @@ public partial class IMClient(IServiceProvider service)
     /// </summary>
     protected IHttpClientFactory? HttpClientFactory => service.GetService<IHttpClientFactory>();
 
-    public string AppId { get; private set; } = string.Empty;
-    public string AppKey { get; private set; } = string.Empty;
-    public string AppSecret { get; private set; } = string.Empty;
+    protected WebConfig WebConfig => service.GetService<WebConfig>()!;
 
-    public void Init(string appId, string appKey, string appSecret)
-    {
-        AppId = appId;
-        AppKey = appKey;
-        AppSecret = appSecret;
-    }
+    public IMConfig IMConfig => WebConfig.Get<IMConfig>("IM");
+
 
     private HttpClient CreateHttpClient(Dictionary<string, string>? headers = null)
     {
@@ -98,16 +93,18 @@ public partial class IMClient(IServiceProvider service)
     /// <typeparam name="T">请求请求</typeparam>
     /// <param name="url">请求 URL</param>
     /// <returns>设备名</returns>
-    public async Task<SysResult<T>> GetAsync<T>(string url) where T : class
+    public async Task<SysResult<T>> GetAsync<T>(string action) where T : class
     {
         try
         {
-            if (url.IsNullOrEmpty())
+            if (action.IsNullOrEmpty())
             {
                 return ErrorResult<T>();
             }
+            var url = RenderUrl(action);
 
             HttpClient client = CreateHttpClient();
+
             HttpResponseMessage result = await client.GetAsync(url);
             Logger?.LogCustom($"url:{url}", _logPath);
             return await ResultAsync<T>(result);
@@ -126,7 +123,7 @@ public partial class IMClient(IServiceProvider service)
     /// <param name="url">请求 URL</param>
     /// <param name="args">请求设置</param>
     /// <returns>设备名</returns>
-    public async Task<SysResult<T>> PostAsync<T>(string host, string action, Dictionary<string, object?>? args = null, Dictionary<string, object?>? payload = null, Dictionary<string, string>? headers = null) where T : class
+    public async Task<SysResult<T>> PostAsync<T>(string action, Dictionary<string, object?>? args = null, Dictionary<string, object?>? payload = null, Dictionary<string, string>? headers = null) where T : class
     {
         try
         {
@@ -135,7 +132,7 @@ public partial class IMClient(IServiceProvider service)
                 return ErrorResult<T>();
             }
 
-            var url = RenderUrl(host, action, args);
+            var url = RenderUrl(action, args);
 
             HttpClient client = CreateHttpClient(headers);
 
@@ -151,9 +148,9 @@ public partial class IMClient(IServiceProvider service)
         }
     }
 
-    protected string RenderUrl(string host, string action, Dictionary<string, object?>? args = null)
+    protected string RenderUrl(string action, Dictionary<string, object?>? args = null)
     {
-        var url = host.IsNullOrEmpty() ? action : $"{host}{action}";
+        var url = $"{IMConfig.Sechema}://{IMConfig.Domain}{action}";
         if (args?.Count > 0)
         {
             var query = string.Join("&", args.Where(a => a.Value != null).Select(a => $"{a.Key}={Uri.EscapeDataString(a.Value?.ToString() ?? string.Empty)}"));

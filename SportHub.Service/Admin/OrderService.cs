@@ -73,16 +73,11 @@ public class OrderService(IServiceProvider provider) : BaseService(provider)
         {
             return Result(r, ErrorCode.USER_CUSTOM, "订单已存在，无需重复同步");
         }
-        var apiKey = await ConfigService.GetValueAsync(GlobalHash.IMApiKey);
-        if (string.IsNullOrWhiteSpace(apiKey))
-        {
-            return Result(r, ErrorCode.USER_CUSTOM, "IMApiKey 配置不存在");
-        }
 
-        var startTime = new DateTime(2026, 7, 20);
-        var endTime = new DateTime(2026, 7, 26);
+        var endTime = DateTimeOffset.UtcNow.DateTime.AddDays(1);
+        var startTime = endTime.AddDays(-7); // 查询最近7天的订单
 
-        var queryResult = await IMClient.GetOrderQueryAsync(apiKey, startTime, endTime, request.OrderId, 1);
+        var queryResult = await IMClient.GetOrderQueryAsync(startTime, endTime, request.OrderId, 0);
         if (queryResult.Code != ErrorCode.SYS_SUCCESS || queryResult.Result?.Code != 200)
         {
             return Result(r, ErrorCode.SYS_FAIL, $"同步失败：订单查询接口返回异常。{queryResult.ErrorDesc}");
@@ -126,11 +121,11 @@ public class OrderService(IServiceProvider provider) : BaseService(provider)
 
         foreach (var row in rows.OrderBy(x => x.LegNo))
         {
-            var league = await ResolveLeagueAsync(leagueList, row.LeagueChs, row.LeagueEn);
+            var league = await ResolveLeagueAsync(leagueList, row.LeagueEn);
             orderLeagueList.Add(league);
-            var homeTeam = await EnsureTeamAsync(teamList, row.HomeChs, row.HomeEn, league.Id);
+            var homeTeam = await EnsureTeamAsync(teamList, row.HomeEn, league.Id);
             orderTeamList.Add(homeTeam);
-            var awayTeam = await EnsureTeamAsync(teamList, row.AwayChs, row.AwayEn, league.Id);
+            var awayTeam = await EnsureTeamAsync(teamList, row.AwayEn, league.Id);
             orderTeamList.Add(awayTeam);
             var match = await EnsureMatchAsync(matchList, row.MatchId, league.Id, homeTeam.Id, awayTeam.Id);
             orderMatchList.Add(match);
@@ -183,56 +178,14 @@ public class OrderService(IServiceProvider provider) : BaseService(provider)
         return Result(r);
     }
 
-    private async Task<League?> ResolveLeagueAsync(List<League> leagueList, string? leagueNameChs, string? leagueNameEn)
+    private async Task<League?> ResolveLeagueAsync(List<League> leagueList, string? leagueName)
     {
-        var nameChs = leagueNameChs?.Trim();
-        var nameEn = leagueNameEn?.Trim();
-
-        return leagueList.FirstOrDefault(x =>
-            (!string.IsNullOrWhiteSpace(nameChs) &&
-                ((!string.IsNullOrWhiteSpace(x.Name) && x.Name == nameChs) ||
-                 (!string.IsNullOrWhiteSpace(x.ShortName) && x.ShortName == nameChs) ||
-                 (!string.IsNullOrWhiteSpace(x.SubLeagueName) && x.SubLeagueName == nameChs))) ||
-            (!string.IsNullOrWhiteSpace(nameEn) &&
-                ((!string.IsNullOrWhiteSpace(x.Name) && x.Name == nameEn) ||
-                 (!string.IsNullOrWhiteSpace(x.ShortName) && x.ShortName == nameEn))));
+        return leagueList.FirstOrDefault(x => x.Name == leagueName || x.ShortName == leagueName);
     }
 
-    private async Task<Team?> EnsureTeamAsync(List<Team> teamList, string? teamNameChs, string? teamNameEn, long? leagueId)
+    private async Task<Team?> EnsureTeamAsync(List<Team> teamList, string? teamName, long? leagueId)
     {
-        var name = teamNameChs?.Trim();
-        if (string.IsNullOrWhiteSpace(name))
-        {
-            name = teamNameEn?.Trim();
-        }
-
-        if (string.IsNullOrWhiteSpace(name))
-        {
-            return null;
-        }
-
-        var team = teamList.FirstOrDefault(x =>
-            x.LeagueId == leagueId &&
-            !string.IsNullOrWhiteSpace(x.Name) &&
-            x.Name == name);
-
-        if (team == null)
-        {
-            var createdAt = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
-            team = new Team
-            {
-                Id = Snowflake.NewID(),
-                LeagueId = leagueId,
-                Name = name,
-                Flag = 0,
-                CreatedTime = createdAt,
-                UpdatedTime = createdAt
-            };
-            await DB.Team.AddAsync(team);
-            teamList.Add(team);
-        }
-
-        return team;
+        return teamList.FirstOrDefault(x => x.Name == teamName && x.LeagueId == leagueId);
     }
 
     private async Task<Match> EnsureMatchAsync(List<Match> matchList, long matchId, long? leagueId, long? homeTeamId, long? awayTeamId)
@@ -354,12 +307,7 @@ public class OrderService(IServiceProvider provider) : BaseService(provider)
 
     private static long? ParseMarketCode(string? value)
     {
-        if (string.IsNullOrWhiteSpace(value))
-        {
-            return null;
-        }
-
-        var marketCode = value.Trim().ToLowerInvariant() switch
+        var marketCode = value?.Trim().ToLowerInvariant() switch
         {
             "1x2" => MarketCode.OneXTwo,
             "ah" => MarketCode.AsianHandicap,
@@ -435,12 +383,7 @@ public class OrderService(IServiceProvider provider) : BaseService(provider)
 
     private static long? ParsePeriodCode(string? value)
     {
-        if (string.IsNullOrWhiteSpace(value))
-        {
-            return null;
-        }
-
-        var periodCode = value.Trim().ToLowerInvariant() switch
+        var periodCode = value?.Trim().ToLowerInvariant() switch
         {
             "half" or "half_time" or "half-time" => PeriodCode.HalfTime,
             "full" or "full_time" or "full-time" => PeriodCode.FullTime,
@@ -452,12 +395,7 @@ public class OrderService(IServiceProvider provider) : BaseService(provider)
 
     private static long? ParseSelectionCode(string? value)
     {
-        if (string.IsNullOrWhiteSpace(value))
-        {
-            return null;
-        }
-
-        var selectionCode = value.Trim().ToLowerInvariant() switch
+        var selectionCode = value?.Trim().ToLowerInvariant() switch
         {
             "home" => SelectionCode.Home,
             "away" => SelectionCode.Away,

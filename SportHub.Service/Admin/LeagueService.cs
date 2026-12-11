@@ -65,72 +65,72 @@ public class LeagueService(IServiceProvider provider) : BaseService(provider)
         return Result(result);
     }
 
-    public async Task<SysResult<bool>> SyncLeagueAsync()
-    {
-        var token = await ConfigService.GetValueAsync(GlobalHash.LoginToken);
-        var leagueListResult = await IMClient.GetLeagueListAsync(token);
-        if (leagueListResult.OccurError || leagueListResult.Result?.Code != 200)
-        {
-            return Result(false, ErrorCode.SYS_FAIL, $"同步失败：IM 请求失败。{leagueListResult.ErrorDesc}");
-        }
+    // public async Task<SysResult<bool>> SyncLeagueAsync()
+    // {
+    //     var token = await ConfigService.GetValueAsync(GlobalHash.LoginToken);
+    //     var leagueListResult = await IMClient.GetLeagueListAsync(token);
+    //     if (leagueListResult.OccurError || leagueListResult.Result?.Code != 200)
+    //     {
+    //         return Result(false, ErrorCode.SYS_FAIL, $"同步失败：IM 请求失败。{leagueListResult.ErrorDesc}");
+    //     }
 
-        var leagueList = leagueListResult.Result.ListData.Select(x => new League
-        {
-            Id = x.Id,
-            LeagueCode = x.Type switch
-            {
-                1 => (long)LeagueCode.LEAGUE,
-                2 => (long)LeagueCode.CUP,
-                _ => (long)LeagueCode.None
-            },
-            Color = x.Color,
-            Logo = x.LeagueLogo,
-            Name = x.NameChs,
-            ShortName = x.NameChsShort,
-            SubLeagueName = x.NameCht,
-            TotalRound = long.TryParse(x.SumRound, out var totalRound) ? totalRound : null,
-            CurrentRound = long.TryParse(x.CurrRound, out var currentRound) ? currentRound : null,
-            CountryCode = x.CountryId,
-            Country = x.CountryCn,
-            CountryLogo = x.CountryLogo,
-            AreaCode = x.AreaId,
-            Flag = 0,
-            CreatedTime = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
-            UpdatedTime = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()
-        }).ToList();
+    //     var leagueList = leagueListResult.Result.ListData.Select(x => new League
+    //     {
+    //         Id = x.Id,
+    //         LeagueCode = x.Type switch
+    //         {
+    //             1 => (long)LeagueCode.LEAGUE,
+    //             2 => (long)LeagueCode.CUP,
+    //             _ => (long)LeagueCode.None
+    //         },
+    //         Color = x.Color,
+    //         Logo = x.LeagueLogo,
+    //         Name = x.NameChs,
+    //         ShortName = x.NameChsShort,
+    //         SubLeagueName = x.NameCht,
+    //         TotalRound = long.TryParse(x.SumRound, out var totalRound) ? totalRound : null,
+    //         CurrentRound = long.TryParse(x.CurrRound, out var currentRound) ? currentRound : null,
+    //         CountryCode = x.CountryId,
+    //         Country = x.CountryCn,
+    //         CountryLogo = x.CountryLogo,
+    //         AreaCode = x.AreaId,
+    //         Flag = 0,
+    //         CreatedTime = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
+    //         UpdatedTime = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()
+    //     }).ToList();
 
-        var leagueOldList = await DB.League.ToListAsync();
-        foreach (var item in leagueList)
-        {
-            var league = leagueOldList.FirstOrDefault(x => x.Id == item.Id);
-            if (league == null)
-            {
-                league = new League
-                {
-                    Id = item.Id,
-                    Flag = 0,
-                    CreatedTime = item.CreatedTime
-                };
-                await DB.League.AddAsync(league);
-            }
+    //     var leagueOldList = await DB.League.ToListAsync();
+    //     foreach (var item in leagueList)
+    //     {
+    //         var league = leagueOldList.FirstOrDefault(x => x.Id == item.Id);
+    //         if (league == null)
+    //         {
+    //             league = new League
+    //             {
+    //                 Id = item.Id,
+    //                 Flag = 0,
+    //                 CreatedTime = item.CreatedTime
+    //             };
+    //             await DB.League.AddAsync(league);
+    //         }
 
-            league.LeagueCode = item.LeagueCode;
-            league.Color = item.Color;
-            league.Logo = item.Logo;
-            league.Name = item.Name;
-            league.ShortName = item.ShortName;
-            league.SubLeagueName = item.SubLeagueName;
-            league.TotalRound = item.TotalRound;
-            league.CurrentRound = item.CurrentRound;
-            league.CountryCode = item.CountryCode;
-            league.Country = item.Country;
-            league.CountryLogo = item.CountryLogo;
-            league.AreaCode = item.AreaCode;
-            league.UpdatedTime = item.UpdatedTime;
-        }
+    //         league.LeagueCode = item.LeagueCode;
+    //         league.Color = item.Color;
+    //         league.Logo = item.Logo;
+    //         league.Name = item.Name;
+    //         league.ShortName = item.ShortName;
+    //         league.SubLeagueName = item.SubLeagueName;
+    //         league.TotalRound = item.TotalRound;
+    //         league.CurrentRound = item.CurrentRound;
+    //         league.CountryCode = item.CountryCode;
+    //         league.Country = item.Country;
+    //         league.CountryLogo = item.CountryLogo;
+    //         league.AreaCode = item.AreaCode;
+    //         league.UpdatedTime = item.UpdatedTime;
+    //     }
 
-        await DB.SaveChangesAsync();
-        LeagueService.CacheRemoveLeagueList();
-        return Result(true);
-    }
+    //     await DB.SaveChangesAsync();
+    //     LeagueService.CacheRemoveLeagueList();
+    //     return Result(true);
+    // }
 }
