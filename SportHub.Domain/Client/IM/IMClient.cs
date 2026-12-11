@@ -46,8 +46,8 @@ public partial class IMClient(IServiceProvider service)
         var handler = new HttpClientHandler
         {
             AutomaticDecompression = DecompressionMethods.All,
-            UseProxy = true,
-            Proxy = new WebProxy("http://127.0.0.1:7890"),
+            // UseProxy = true,
+            // Proxy = new WebProxy("http://127.0.0.1:7890"),
             ServerCertificateCustomValidationCallback = HttpClientHandler.DangerousAcceptAnyServerCertificateValidator
         };
 

@@ -23,7 +23,7 @@ public partial class CloudClient(IServiceProvider service)
 
     protected WebConfig WebConfig => _service.GetService<WebConfig>()!;
 
-    public CloudConfig CloudConfig => WebConfig.Get<CloudConfig>("CloudConfig");
+    public CloudConfig CloudConfig => WebConfig.Get<CloudConfig>("Cloud");
 
     private HttpClient CreateHttpClient()
     {
